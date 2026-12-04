@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mentor Estadístico · Universidad Modelo</title>
+  <style>
+    :root {
+      --primary: #003366;
+      --primary-dark: #002244;
+      --primary-light: #e6eef7;
+      --accent: #1a5a96;
+      --bg-app: #f4f6f9;
+      --bg-sidebar: #002244;
+      --bg-panel: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --text-light: #f8fafc;
+      --border: #e2e8f0;
+      --success: #0d9488;
+      --success-bg: #f0fdfa;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --shadow-sm: 0 1px 3px rgba(0, 34, 68, 0.08);
+      --shadow-md: 0 4px 14px rgba(0, 34, 68, 0.1);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      height: 100dvh;
+      overflow: hidden;
+      line-height: 1.5;
+    }
+
+    /* PANTALLA DE INGRESO */
+    #login-screen {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100dvh;
+      padding: 20px;
+      background: linear-gradient(135deg, #f0f4f8 0%, #dce6f2 100%);
+    }
+
+    .login-card {
+      background: var(--bg-panel);
+      width: 100%;
+      max-width: 460px;
+      padding: 36px 32px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    .login-logo {
+      width: 120px;
+      height: auto;
+      margin: 0 auto 18px;
+      display: block;
+      object-fit: contain;
+    }
+
+    .login-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .login-card h1 {
+      font-size: 1.65rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .login-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .notice-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      text-align: left;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      margin-bottom: 24px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .notice-box svg {
+      flex-shrink: 0;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    .input-group {
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    .input-group input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.12);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 20px;
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-dark);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .btn-primary:disabled {
+      background-color: #94a3b8;
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    /* INTERFAZ PRINCIPAL DE CHAT */
+    #app-screen {
+      display: none;
+      height: 100dvh;
+      width: 100vw;
+      grid-template-columns: 260px 1fr 300px;
+      overflow: hidden;
+    }
+
+    /* BARRA LATERAL IZQUIERDA */
+    .sidebar {
+      background-color: var(--bg-sidebar);
+      color: var(--text-light);
+      display: flex;
+      flex-direction: column;
+      padding: 24px 20px;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      z-index: 30;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 20px;
+    }
+
+    .sidebar-logo-wrap {
+      background: #ffffff;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+      width: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sidebar-logo-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .sidebar-brand h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .sidebar-brand span {
+      font-size: 0.78rem;
+      color: #93c5fd;
+      margin-top: 2px;
+    }
+
+    .sidebar-info {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      margin-bottom: auto;
+    }
+
+    .sidebar-info p {
+      margin-bottom: 6px;
+    }
+
+    .sidebar-info p:last-child {
+      margin-bottom: 0;
+    }
+
+    .sidebar-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn-sidebar {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    .btn-sidebar:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-sidebar.finish {
+      background: #0d9488;
+      border-color: #0d9488;
+    }
+
+    .btn-sidebar.finish:hover {
+      background: #0f766e;
+    }
+
+    /* COLUMNA CENTRAL DE CONVERSACIÓN */
+    .chat-main {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-app);
+      height: 100dvh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .chat-header {
+      background: var(--bg-panel);
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      z-index: 10;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: none;
+      padding: 8px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .case-title-group h1 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .case-title-group p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .student-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      scroll-behavior: smooth;
+    }
+
+    /* BURBUJAS DE MENSAJES */
+    .msg-row {
+      display: flex;
+      gap: 12px;
+      max-width: 85%;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg-row.mentor {
+      align-self: flex-start;
+    }
+
+    .msg-row.student {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bubble {
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.93rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .msg-row.mentor .bubble {
+      background: var(--bg-panel);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-top-left-radius: 4px;
+    }
+
+    .msg-row.student .bubble {
+      background: var(--primary);
+      color: #ffffff;
+      border-top-right-radius: 4px;
+    }
+
+    .bubble p + p {
+      margin-top: 10px;
+    }
+
+    .case-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin: 10px 0;
+      font-size: 0.9rem;
+    }
+
+    .case-box strong {
+      color: var(--primary);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* BOTONES INTERACTIVOS DENTRO DE BURBUJA */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      color: var(--text-main);
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .option-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .option-letter {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .inline-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn-action-sm {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid var(--primary);
+      background: #ffffff;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s;
+    }
+
+    .btn-action-sm:hover:not(:disabled) {
+      background: var(--primary-light);
+    }
+
+    .btn-action-sm.solid {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-action-sm.solid:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-action-sm:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* FEEDBACK POR CRITERIO EN BURBUJA */
+    .feedback-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .feedback-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      border-left: 4px solid;
+    }
+
+    .feedback-item.logrado {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #115e59;
+    }
+
+    .feedback-item.proceso {
+      background: var(--warning-bg);
+      border-color: var(--warning);
+      color: #92400e;
+    }
+
+    .feedback-badge {
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      display: inline-block;
+      margin-bottom: 2px;
+    }
+
+    /* CHIPS DE AUTOEVALUACIÓN */
+    .self-eval-box {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .eval-row {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .eval-row span {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--primary);
+    }
+
+    .chip-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip-btn.active-logrado {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .chip-btn.active-proceso {
+      background: var(--warning);
+      border-color: var(--warning);
+      color: #ffffff;
+    }
+
+    /* INDICADOR ESCRIBIENDO */
+    .typing-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .dots {
+      display: inline-flex;
+      gap: 3px;
+    }
+
+    .dots span {
+      width: 5px;
+      height: 5px;
+      background: var(--primary);
+      border-radius: 50%;
+      animation: bounce 1.2s infinite ease-in-out;
+    }
+
+    .dots span:nth-child(2) { animation-delay: 0.2s; }
+    .dots span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+
+    /* TARJETA DE CIERRE */
+    .summary-card {
+      background: #ffffff;
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-top: 6px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .summary-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .summary-header h3 {
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
+    .summary-section {
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+    }
+
+    .summary-section h4 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .model-answer-box {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      color: var(--primary-dark);
+      font-size: 0.88rem;
+    }
+
+    /* ÁREA DE ESCRITURA INFERIOR */
+    .chat-input-area {
+      background: var(--bg-panel);
+      padding: 14px 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .chat-input-area input {
+      flex: 1;
+      padding: 11px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .chat-input-area input:focus {
+      border-color: var(--primary);
+    }
+
+    .chat-input-area input:disabled {
+      background: #f1f5f9;
+      cursor: not-allowed;
+    }
+
+    .btn-send {
+      padding: 11px 18px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-send:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    /* PANEL DERECHO: AVANCE */
+    .progress-panel {
+      background: var(--bg-panel);
+      border-left: 1px solid var(--border);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      overflow-y: auto;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .attempts-card {
+      background: var(--primary-light);
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .attempts-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .attempts-counter {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: #ffffff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .criteria-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .criterion-card {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      background: #f8fafc;
+      transition: all 0.25s;
+    }
+
+    .criterion-card.achieved {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .criterion-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .criterion-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary);
+    }
+
+    .criterion-card.achieved .criterion-name {
+      color: #0f766e;
+    }
+
+    .status-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: var(--text-muted);
+    }
+
+    .criterion-card.achieved .status-tag {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .criterion-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .sources-box {
+      margin-top: auto;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .sources-box strong {
+      display: block;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    /* OVERLAY MÓVIL */
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 25;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      #app-screen {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr auto;
+        height: auto;
+        min-height: 100dvh;
+        overflow-y: auto;
+      }
+
+      body {
+        overflow-y: auto;
+        height: auto;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: -280px;
+        bottom: 0;
+        width: 260px;
+        transition: left 0.25s ease;
+      }
+
+      .sidebar.open {
+        left: 0;
+      }
+
+      .sidebar-overlay.open {
+        display: block;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .chat-main {
+        height: 75dvh;
+        min-height: 500px;
+      }
+
+      .progress-panel {
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
+
+      .msg-row {
+        max-width: 94%;
+      }
+    }
+
+    /* ESTILOS DE IMPRESIÓN / GUARDAR PDF */
+    @media print {
+      body {
+        background: #ffffff;
+        height: auto;
+        overflow: visible;
+      }
+      #login-screen, .sidebar, .progress-panel, .chat-input-area, .mobile-menu-btn, .no-print {
+        display: none !important;
+      }
+      #app-screen {
+        display: block !important;
+        height: auto;
+      }
+      .chat-main {
+        height: auto;
+        overflow: visible;
+      }
+      .chat-messages {
+        overflow: visible;
+        padding: 0;
+      }
+      .bubble {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PANTALLA DE INGRESO -->
+  <section id="login-screen">
+    <div class="login-card">
+      <img src="logo.png" alt="Logo" class="login-logo" />
+      <span class="login-badge">Licenciatura en Psicología · Estadística Descriptiva</span>
+      <h1>Mentor Estadístico</h1>
+      <p class="login-subtitle">Práctica guiada · Unidad I: Escalas de medición</p>
+
+      <div class="notice-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <div>
+          <strong>Aviso de uso:</strong> Este tutor es un apoyo para practicar. Si tienes dudas, consulta a tu docente. No escribas datos personales.
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="student-name-input">Escribe tu nombre o primer nombre para comenzar</label>
+        <input type="text" id="student-name-input" placeholder="Ej. Sofía" autocomplete="off" />
+      </div>
+
+      <button id="enter-btn" class="btn-primary" disabled>
+        <span>Ingresar</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- INTERFAZ DE CHAT -->
+  <main id="app-screen">
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- BARRA LATERAL IZQUIERDA -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo-wrap">
+          <img src="logo.png" alt="Logo" />
+        </div>
+        <h2>Mentor Estadístico</h2>
+        <span>Unidad I · Escalas de medición</span>
+      </div>
+
+      <div class="sidebar-info">
+        <p><strong>Asignatura:</strong> Estadística Descriptiva</p>
+        <p><strong>Propósito:</strong> Pasar de conocer los conceptos básicos a aplicarlos en ejercicios y contextos reales.</p>
+        <p><strong>Privacidad:</strong> Tu nombre solo se usa en esta sesión y no se guarda.</p>
+      </div>
+
+      <div class="sidebar-actions">
+        <button id="btn-new-attempt" class="btn-sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          <span>Nuevo intento</span>
+        </button>
+        <button id="btn-finish" class="btn-sidebar finish">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+          <span>Finalizar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- COLUMNA CENTRAL -->
+    <section class="chat-main">
+      <header class="chat-header">
+        <div class="header-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Abrir menú">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="case-title-group">
+            <h1>Caso: Clasificación de variables en equipo</h1>
+            <p>Resultado: Diferenciar tipos de variables según su escala de medición</p>
+          </div>
+        </div>
+        <div class="student-pill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span id="display-student-name">Estudiante</span>
+        </div>
+      </header>
+
+      <div id="chat-messages" class="chat-messages"></div>
+
+      <form id="chat-form" class="chat-input-area">
+        <input
+          type="text"
+          id="user-text-input"
+          placeholder="Selecciona una alternativa arriba para comenzar..."
+          disabled
+          autocomplete="off"
+        />
+        <button type="submit" id="send-text-btn" class="btn-send" disabled>
+          <span>Enviar</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- PANEL DERECHO: AVANCE -->
+    <aside class="progress-panel">
+      <div class="panel-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+        </svg>
+        <span>Avance</span>
+      </div>
+
+      <div class="attempts-card">
+        <span class="attempts-label">Intentos utilizados</span>
+        <span id="attempts-display" class="attempts-counter">0 / 3</span>
+      </div>
+
+      <div class="criteria-list">
+        <div id="crit-card-claridad" class="criterion-card">
+          <div class="criterion-header">
+            <span class="criterion-name">Claridad</span>
+            <span id="crit-badge-claridad" class="status-tag">En proceso</span>
+          </div>
+          <p class="criterion-desc">Identifica las distintas escalas de medición.</p>
+        </div>
+
+        <div id="crit-card-precision" class="criterion-card">
+          <div class="criterion-header">
+            <span class="criterion-name">Precisión</span>
+            <span id="crit-badge-precision" class="status-tag">En proceso</span>
+          </div>
+          <p class="criterion-desc">Aplica las fórmulas y procedimientos de clasificación correctamente.</p>
+        </div>
+      </div>
+
+      <div class="sources-box">
+        <strong>Fuentes autorizadas del curso:</strong>
+        escalas.pdf · tabulacion1.pdf · tabulacion2.pdf · graficabarras.pdf · histograma.pdf
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    // CONFIGURACIÓN DEL CASO (Basado en Ficha 01, Ficha 02 y material autorizado escalas.pdf)
+    const CASE_DATA = {
+      mentorName: "Mentor Estadístico",
+      mentorInitials: "ME",
+      maxAttempts: 3,
+      notice: "Este tutor es un apoyo para practicar. Si tienes dudas, consulta a tu docente. No escribas datos personales.",
+      context: "Coordinas un equipo de tres integrantes en un salón de clases de Psicología.",
+      challenge: "Deben clasificar una lista de variables de un estudio psicológico según su escala de medición (por ejemplo: Diagnóstico psiquiátrico, Nivel de ansiedad, Número de sesiones de terapia, Coeficiente intelectual y Tiempo en segundos en recorrer un laberinto).",
+      restriction: "Debes considerar en primer lugar si las variables son cualitativas o cuantitativas, eso te permite tener menos opciones para elegir.",
+      openQuestion: "Indica qué ruta de decisión aplicas para determinar la escala de medición y justifica tu respuesta.",
+      alternatives: [
+        {
+          id: "alt1",
+          letter: "A",
+          text: "Le pido al equipo que primero distinga entre datos cualitativos y cuantitativos.",
+          adequate: false,
+          consequence: "Con esta decisión solo llegas al nivel 1 de clasificación; debes repasar el resto de criterios para determinar la escala exacta.",
+          feedback: {
+            claridad: {
+              achieved: false,
+              label: "En proceso",
+              reason: "Tienes fallas, pero puedes mejorar: distinguir entre cualitativas y cuantitativas es solo el primer filtro, pero aún no identifica cada escala específica (nominal, ordinal, discreta, de intervalo o de razón)."
+            },
+            precision: {
+              achieved: false,
+              label: "En proceso",
+              reason: "Aplicas el inicio del procedimiento, pero no llegas al resultado completo porque falta revisar si hay orden, valores enteros o significado del cero."
+            }
+          }
+        },
+        {
+          id: "alt2",
+          letter: "B",
+          text: "Guío al equipo paso a paso: primero diferenciamos si son cualitativas (sin orden: nominal; con orden: ordinal) o cuantitativas (enteros sin fracciones: discreta; con fracciones y cero arbitrario: intervalo; con cero absoluto: razón).",
+          adequate: true,
+          consequence: "El equipo logra reducir las opciones en cada paso y clasifica con seguridad todas las variables del estudio.",
+          feedback: {
+            claridad: {
+              achieved: true,
+              label: "Logrado",
+              reason: "Identifica las distintas escalas de medición separando primero cualidades de cantidades y aplicando los atributos de orden, continuidad y origen cero."
+            },
+            precision: {
+              achieved: true,
+              label: "Logrado",
+              reason: "Aplica el procedimiento de clasificación de forma ordenada y completa según el material autorizado."
+            }
+          }
+        },
+        {
+          id: "alt3",
+          letter: "C",
+          text: "Le pido al equipo que clasifique directamente según si los datos están codificados con números o escritos con palabras.",
+          adequate: false,
+          consequence: "El equipo se confunde porque variables cualitativas como el estado civil o el nivel de estrés suelen codificarse con números (1, 2, 3) sin ser cuantitativas.",
+          feedback: {
+            claridad: {
+              achieved: false,
+              label: "En proceso",
+              reason: "Tienes fallas, pero puedes mejorar: guiarse solo por si aparecen números o letras lleva a confundir códigos numéricos con cantidades reales."
+            },
+            precision: {
+              achieved: false,
+              label: "En proceso",
+              reason: "El criterio utilizado no permite llegar a la escala correcta, pues ignora si existe unidad de medida o cualidad."
+            }
+          }
+        }
+      ],
+      socraticQuestions: [
+        "¿Cómo son tus datos, cualitativos o cuantitativos?",
+        "¿Son letras o números que representan cualidades codificadas, o expresan una cantidad con unidad de medida?"
+      ],
+      hints: [
+        "Pista 1: Revisa qué criterio aún no consideraste. Después de saber si la variable es cualitativa o cuantitativa, pregúntate si sus categorías tienen orden (nominal vs. ordinal) o si admite fracciones y qué significa el cero (discreta, intervalo o razón).",
+        "Pista 2: Piensa en una alternativa que reduzca las opciones de respuesta siguiendo un árbol de decisión completo: naturaleza del dato (cualitativo/cuantitativo) y luego sus propiedades específicas."
+      ],
+      modelAnswer: "«Quisiera conversar contigo sobre los conceptos básicos. Es la tercera vez que te confundes. ¿Qué está pasando? […] ¿Podemos acordar que lo intentas de nuevo mañana?»\n\nAplicación según el material autorizado (escalas.pdf): Para clasificar cualquier variable sin confundirse, primero identifica si expresa cualidades (cualitativa) o cantidades con unidad de medida (cuantitativa). Si es cualitativa, revisa si las categorías tienen jerarquía: sin orden es Nominal (ej. tipo sanguíneo) y con orden es Ordinal (ej. nivel de estrés). Si es cuantitativa, revisa si solo acepta enteros sin fracciones: Discreta (ej. número de sesiones de terapia); si acepta valores intermedios o fraccionarios es Continua, y se divide en Intervalo cuando el cero es arbitrario (ej. temperatura o coeficiente intelectual) y Razón cuando el cero indica ausencia total (ej. tiempo o peso)."
+    };
+
+    // ESTADO DE LA APLICACIÓN
+    let state = {
+      studentName: "",
+      attempts: 0,
+      claridadAchieved: false,
+      precisionAchieved: false,
+      hintIndex: 0,
+      socraticIndex: 0,
+      phase: "CHOOSING", // CHOOSING | JUSTIFYING | SELF_EVAL | FINISHED
+      selectedAlt: null,
+      studentJustification: "",
+      selfEval: {
+        claridad: null,
+        precision: null
+      }
+    };
+
+    // ELEMENTOS DEL DOM
+    const loginScreen = document.getElementById("login-screen");
+    const appScreen = document.getElementById("app-screen");
+    const nameInput = document.getElementById("student-name-input");
+    const enterBtn = document.getElementById("enter-btn");
+    const displayStudentName = document.getElementById("display-student-name");
+    const chatMessages = document.getElementById("chat-messages");
+    const chatForm = document.getElementById("chat-form");
+    const userTextInput = document.getElementById("user-text-input");
+    const sendTextBtn = document.getElementById("send-text-btn");
+    const attemptsDisplay = document.getElementById("attempts-display");
+    const btnNewAttempt = document.getElementById("btn-new-attempt");
+    const btnFinish = document.getElementById("btn-finish");
+    const sidebar = document.getElementById("sidebar");
+    const sidebarOverlay = document.getElementById("sidebar-overlay");
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+
+    // HABILITAR BOTÓN INGRESAR SOLO SI HAY NOMBRE
+    nameInput.addEventListener("input", () => {
+      const val = nameInput.value.trim();
+      enterBtn.disabled = val.length === 0;
+    });
+
+    nameInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && nameInput.value.trim().length > 0) {
+        startSession();
+      }
+    });
+
+    enterBtn.addEventListener("click", startSession);
+
+    // MENÚ MÓVIL
+    mobileMenuBtn.addEventListener("click", () => {
+      sidebar.classList.add("open");
+      sidebarOverlay.classList.add("open");
+    });
+
+    sidebarOverlay.addEventListener("click", closeMobileMenu);
+
+    function closeMobileMenu() {
+      sidebar.classList.remove("open");
+      sidebarOverlay.classList.remove("open");
+    }
+
+    // INICIAR SESIÓN
+    function startSession() {
+      const rawName = nameInput.value.trim();
+      if (!rawName) return;
+      state.studentName = rawName;
+      displayStudentName.textContent = state.studentName;
+      loginScreen.style.display = "none";
+      appScreen.style.display = "grid";
+      resetCase();
+    }
+
+    // REINICIAR CASO / NUEVO INTENTO
+    btnNewAttempt.addEventListener("click", () => {
+      closeMobileMenu();
+      resetCase();
+    });
+
+    btnFinish.addEventListener("click", () => {
+      closeMobileMenu();
+      if (state.phase !== "FINISHED") {
+        finishCase("Has decidido finalizar la práctica.");
+      }
+    });
+
+    function resetCase() {
+      state.attempts = 0;
+      state.claridadAchieved = false;
+      state.precisionAchieved = false;
+      state.hintIndex = 0;
+      state.socraticIndex = 0;
+      state.phase = "CHOOSING";
+      state.selectedAlt = null;
+      state.studentJustification = "";
+      state.selfEval = { claridad: null, precision: null };
+
+      chatMessages.innerHTML = "";
+      updateProgressPanel();
+      disableTextInput("Selecciona una alternativa en la conversación para responder...");
+
+      sendMentorMessage(() => {
+        const div = document.createElement("div");
+        div.innerHTML = `
+          <p>Hola, <strong>${escapeHtml(state.studentName)}</strong>. Qué gusto saludarte. Vamos a practicar juntos cómo aplicar las escalas de medición.</p>
+          <p style="font-size:0.83rem; color:#475569;"><em>Aviso de uso: ${escapeHtml(CASE_DATA.notice)}</em></p>
+          <div class="case-box">
+            <strong>Contexto del caso</strong>
+            <p>${escapeHtml(CASE_DATA.context)}</p>
+            <strong style="margin-top:8px;">Reto</strong>
+            <p>${escapeHtml(CASE_DATA.challenge)}</p>
+            <strong style="margin-top:8px;">Condición a considerar</strong>
+            <p>${escapeHtml(CASE_DATA.restriction)}</p>
+          </div>
+          <p><strong>${escapeHtml(CASE_DATA.openQuestion)}</strong></p>
+          <p style="font-size:0.85rem; color:#64748b;">Elige la alternativa con la que iniciarías el análisis con tu equipo:</p>
+        `;
+
+        const optionsContainer = document.createElement("div");
+        optionsContainer.className = "options-list";
+
+        CASE_DATA.alternatives.forEach((alt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.innerHTML = `
+            <span class="option-letter">${alt.letter}</span>
+            <span>${escapeHtml(alt.text)}</span>
+          `;
+          btn.addEventListener("click", () => handleAlternativeChoice(alt, optionsContainer));
+          optionsContainer.appendChild(btn);
+        });
+
+        div.appendChild(optionsContainer);
+        return div;
+      });
+    }
+
+    // MANEJAR ELECCIÓN DE ALTERNATIVA
+    function handleAlternativeChoice(alt, containerElement) {
+      if (state.phase !== "CHOOSING") return;
+
+      // Deshabilitar botones anteriores
+      const buttons = containerElement.querySelectorAll("button");
+      buttons.forEach(b => b.disabled = true);
+
+      state.attempts += 1;
+      state.selectedAlt = alt;
+
+      if (alt.feedback.claridad.achieved) state.claridadAchieved = true;
+      if (alt.feedback.precision.achieved) state.precisionAchieved = true;
+
+      updateProgressPanel();
+      appendStudentMessage(`Opción ${alt.letter}: ${alt.text}`);
+
+      sendMentorMessage(() => {
+        const wrap = document.createElement("div");
+        wrap.innerHTML = `
+          <p><strong>Consecuencia de tu decisión, ${escapeHtml(state.studentName)}:</strong> ${escapeHtml(alt.consequence)}</p>
+          <div class="feedback-grid">
+            <div class="feedback-item ${alt.feedback.claridad.achieved ? "logrado" : "proceso"}">
+              <span class="feedback-badge">Claridad · ${alt.feedback.claridad.label}</span>
+              <div>${escapeHtml(alt.feedback.claridad.reason)}</div>
+            </div>
+            <div class="feedback-item ${alt.feedback.precision.achieved ? "logrado" : "proceso"}">
+              <span class="feedback-badge">Precisión · ${alt.feedback.precision.label}</span>
+              <div>${escapeHtml(alt.feedback.precision.reason)}</div>
+            </div>
+          </div>
+        `;
+
+        if (alt.adequate) {
+          state.phase = "JUSTIFYING";
+          const promptP = document.createElement("p");
+          promptP.innerHTML = `¡Muy bien, <strong>${escapeHtml(state.studentName)}</strong>! Elegiste una ruta ordenada para clasificar las variables. Ahora <strong>justifica tu decisión en el campo de escritura de abajo</strong> explicando qué preguntas harías para distinguir cada escala.`;
+          wrap.appendChild(promptP);
+          enableTextInput("Escribe aquí tu justificación de por qué esta ruta funciona...");
+        } else {
+          // Verificar si agotó los intentos
+          if (state.attempts >= CASE_DATA.maxAttempts) {
+            const limitP = document.createElement("p");
+            limitP.innerHTML = `Has alcanzado el máximo de <strong>${CASE_DATA.maxAttempts} intentos</strong> para este caso, ${escapeHtml(state.studentName)}. Revisemos el cierre y la respuesta modelo para consolidar lo aprendido.`;
+            wrap.appendChild(limitP);
+            setTimeout(() => finishCase("Has completado los 3 intentos permitidos."), 700);
+          } else {
+            const socraticQ = CASE_DATA.socraticQuestions[state.socraticIndex % CASE_DATA.socraticQuestions.length];
+            state.socraticIndex += 1;
+
+            const socraticP = document.createElement("p");
+            socraticP.innerHTML = `<strong>Para reflexionar:</strong> ${escapeHtml(socraticQ)}`;
+            wrap.appendChild(socraticP);
+
+            const hintContainer = document.createElement("div");
+            hintContainer.style.marginTop = "8px";
+            wrap.appendChild(hintContainer);
+
+            const actionsDiv = document.createElement("div");
+            actionsDiv.className = "inline-actions";
+
+            const hintBtn = document.createElement("button");
+            hintBtn.type = "button";
+            hintBtn.className = "btn-action-sm";
+            hintBtn.innerHTML = `
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <span>Necesito una pista</span>
+            `;
+
+            let localHintStep = 0;
+            hintBtn.addEventListener("click", () => {
+              if (localHintStep < CASE_DATA.hints.length) {
+                const pHint = document.createElement("p");
+                pHint.style.fontSize = "0.86rem";
+                pHint.style.background = "#f1f5f9";
+                pHint.style.padding = "8px 12px";
+                pHint.style.borderRadius = "8px";
+                pHint.style.marginTop = "6px";
+                pHint.textContent = CASE_DATA.hints[localHintStep];
+                hintContainer.appendChild(pHint);
+                localHintStep += 1;
+                scrollToBottom();
+                if (localHintStep >= CASE_DATA.hints.length) {
+                  hintBtn.disabled = true;
+                  hintBtn.querySelector("span").textContent = "Pistas mostradas";
+                }
+              }
+            });
+
+            const retryBtn = document.createElement("button");
+            retryBtn.type = "button";
+            retryBtn.className = "btn-action-sm solid";
+            retryBtn.innerHTML = `
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="1 4 1 10 7 10"></polyline>
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+              </svg>
+              <span>Intentar de nuevo</span>
+            `;
+
+            retryBtn.addEventListener("click", () => {
+              hintBtn.disabled = true;
+              retryBtn.disabled = true;
+              presentOptionsAgain();
+            });
+
+            actionsDiv.appendChild(hintBtn);
+            actionsDiv.appendChild(retryBtn);
+            wrap.appendChild(actionsDiv);
+          }
+        }
+
+        return wrap;
+      });
+    }
+
+    // VOLVER A PRESENTAR ALTERNATIVAS PARA REINTENTO
+    function presentOptionsAgain() {
+      sendMentorMessage(() => {
+        const div = document.createElement("div");
+        div.innerHTML = `<p>Adelante, <strong>${escapeHtml(state.studentName)}</strong> (Intento ${state.attempts + 1} de ${CASE_DATA.maxAttempts}). Elige nuevamente qué alternativa aplicarías con tu equipo:</p>`;
+
+        const optionsContainer = document.createElement("div");
+        optionsContainer.className = "options-list";
+
+        CASE_DATA.alternatives.forEach((alt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.innerHTML = `
+            <span class="option-letter">${alt.letter}</span>
+            <span>${escapeHtml(alt.text)}</span>
+          `;
+          btn.addEventListener("click", () => handleAlternativeChoice(alt, optionsContainer));
+          optionsContainer.appendChild(btn);
+        });
+
+        div.appendChild(optionsContainer);
+        return div;
+      });
+    }
+
+    // MANEJAR ENVÍO DE JUSTIFICACIÓN EN TEXTO LIBRE
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (state.phase !== "JUSTIFYING") return;
+
+      const text = userTextInput.value.trim();
+      if (!text) return;
+
+      state.studentJustification = text;
+      state.phase = "SELF_EVAL";
+      disableTextInput("Completa tu autoevaluación en la conversación...");
+      appendStudentMessage(text);
+
+      sendMentorMessage(() => {
+        const wrap = document.createElement("div");
+        wrap.innerHTML = `
+          <p>Gracias por compartir tu argumento, <strong>${escapeHtml(state.studentName)}</strong>. Como este espacio funciona sin conexión a internet, te invito a revisar tu propia justificación y marcar cómo evalúas tu desempeño en cada criterio:</p>
+        `;
+
+        const evalBox = document.createElement("div");
+        evalBox.className = "self-eval-box";
+
+        const criteria = [
+          { key: "claridad", name: "Claridad", desc: "Identifica las distintas escalas de medición." },
+          { key: "precision", name: "Precisión", desc: "Aplica las fórmulas y procedimientos correctamente." }
+        ];
+
+        const confirmBtn = document.createElement("button");
+        confirmBtn.type = "button";
+        confirmBtn.className = "btn-action-sm solid";
+        confirmBtn.style.marginTop = "12px";
+        confirmBtn.disabled = true;
+        confirmBtn.textContent = "Confirmar autoevaluación y cerrar";
+
+        criteria.forEach((c) => {
+          const row = document.createElement("div");
+          row.className = "eval-row";
+          row.innerHTML = `
+            <div>
+              <span>${c.name}</span>
+              <div style="font-size:0.78rem; color:#64748b;">${c.desc}</div>
+            </div>
+          `;
+
+          const chips = document.createElement("div");
+          chips.className = "chip-group";
+
+          const btnLogrado = document.createElement("button");
+          btnLogrado.type = "button";
+          btnLogrado.className = "chip-btn";
+          btnLogrado.textContent = "Logrado";
+
+          const btnProceso = document.createElement("button");
+          btnProceso.type = "button";
+          btnProceso.className = "chip-btn";
+          btnProceso.textContent = "En proceso";
+
+          btnLogrado.addEventListener("click", () => {
+            state.selfEval[c.key] = "Logrado";
+            btnLogrado.className = "chip-btn active-logrado";
+            btnProceso.className = "chip-btn";
+            checkEvalReady();
+          });
+
+          btnProceso.addEventListener("click", () => {
+            state.selfEval[c.key] = "En proceso";
+            btnProceso.className = "chip-btn active-proceso";
+            btnLogrado.className = "chip-btn";
+            checkEvalReady();
+          });
+
+          chips.appendChild(btnLogrado);
+          chips.appendChild(btnProceso);
+          row.appendChild(chips);
+          evalBox.appendChild(row);
+        });
+
+        function checkEvalReady() {
+          confirmBtn.disabled = !(state.selfEval.claridad && state.selfEval.precision);
+        }
+
+        confirmBtn.addEventListener("click", () => {
+          confirmBtn.disabled = true;
+          evalBox.querySelectorAll("button").forEach(b => b.disabled = true);
+
+          state.claridadAchieved = state.selfEval.claridad === "Logrado";
+          state.precisionAchieved = state.selfEval.precision === "Logrado";
+          updateProgressPanel();
+
+          finishCase("Has completado el caso y tu autoevaluación.");
+        });
+
+        wrap.appendChild(evalBox);
+        wrap.appendChild(confirmBtn);
+        return wrap;
+      });
+    });
+
+    // CIERRE DEL CASO CON TARJETA RESUMEN
+    function finishCase(reasonText) {
+      state.phase = "FINISHED";
+      disableTextInput("Práctica finalizada. Usa «Nuevo intento» si deseas volver a practicar.");
+
+      const claridadStatus = state.claridadAchieved ? "Logrado" : "En proceso";
+      const precisionStatus = state.precisionAchieved ? "Logrado" : "En proceso";
+
+      sendMentorMessage(() => {
+        const card = document.createElement("div");
+        card.className = "summary-card";
+        card.innerHTML = `
+          <div class="summary-header">
+            <h3>Resumen de práctica · ${escapeHtml(state.studentName)}</h3>
+            <span style="font-size:0.8rem; font-weight:700; color:var(--primary);">Intentos: ${state.attempts} / ${CASE_DATA.maxAttempts}</span>
+          </div>
+
+          <p style="font-size:0.88rem; margin-bottom:12px;">${escapeHtml(reasonText)} Aquí tienes el cierre de tu sesión:</p>
+
+          <div class="summary-section">
+            <h4>Desempeño por criterio</h4>
+            <div class="feedback-grid">
+              <div class="feedback-item ${state.claridadAchieved ? "logrado" : "proceso"}">
+                <span class="feedback-badge">Claridad · ${claridadStatus}</span>
+                <div>${state.claridadAchieved ? "Identifica las distintas escalas de medición." : "Tienes fallas, pero puedes mejorar en la diferenciación de escalas."}</div>
+              </div>
+              <div class="feedback-item ${state.precisionAchieved ? "logrado" : "proceso"}">
+                <span class="feedback-badge">Precisión · ${precisionStatus}</span>
+                <div>${state.precisionAchieved ? "Aplica los procedimientos y criterios correctamente." : "Aplica parte del procedimiento, pero requiere afinar el resultado final."}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="summary-section">
+            <h4>Respuesta modelo</h4>
+            <div class="model-answer-box" style="white-space: pre-line;">${escapeHtml(CASE_DATA.modelAnswer)}</div>
+          </div>
+
+          <div class="summary-section">
+            <h4>Siguiente práctica sugerida</h4>
+            <p>Ahora que identificas la escala de medición de cada variable, practica cómo construir su <strong>tabla de distribución de frecuencias</strong> (revisando <em>tabulacion1.pdf</em> y <em>tabulacion2.pdf</em>) y elegir su <strong>gráfica adecuada</strong> (barras, pastel, líneas, histograma o polígono de frecuencia).</p>
+          </div>
+
+          <div class="inline-actions no-print">
+            <button type="button" class="btn-action-sm solid" onclick="window.print()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Guardar PDF</span>
+            </button>
+          </div>
+        `;
+        return card;
+      });
+    }
+
+    // UTILIDADES DE INTERFAZ
+    function sendMentorMessage(contentBuilder) {
+      // Indicador "escribiendo..."
+      const typingRow = document.createElement("div");
+      typingRow.className = "msg-row mentor";
+      typingRow.innerHTML = `
+        <div class="avatar">${CASE_DATA.mentorInitials}</div>
+        <div class="bubble">
+          <div class="typing-indicator">
+            <span>Mentor Estadístico está escribiendo</span>
+            <div class="dots"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      `;
+      chatMessages.appendChild(typingRow);
+      scrollToBottom();
+
+      setTimeout(() => {
+        typingRow.remove();
+        const msgRow = document.createElement("div");
+        msgRow.className = "msg-row mentor";
+
+        const avatar = document.createElement("div");
+        avatar.className = "avatar";
+        avatar.textContent = CASE_DATA.mentorInitials;
+
+        const bubble = document.createElement("div");
+        bubble.className = "bubble";
+        bubble.appendChild(contentBuilder());
+
+        msgRow.appendChild(avatar);
+        msgRow.appendChild(bubble);
+        chatMessages.appendChild(msgRow);
+        scrollToBottom();
+      }, 650);
+    }
+
+    function appendStudentMessage(text) {
+      const msgRow = document.createElement("div");
+      msgRow.className = "msg-row student";
+
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.textContent = text;
+
+      msgRow.appendChild(bubble);
+      chatMessages.appendChild(msgRow);
+      scrollToBottom();
+    }
+
+    function updateProgressPanel() {
+      attemptsDisplay.textContent = `${state.attempts} / ${CASE_DATA.maxAttempts}`;
+
+      const cardClaridad = document.getElementById("crit-card-claridad");
+      const badgeClaridad = document.getElementById("crit-badge-claridad");
+      if (state.claridadAchieved) {
+        cardClaridad.classList.add("achieved");
+        badgeClaridad.textContent = "Logrado";
+      } else {
+        cardClaridad.classList.remove("achieved");
+        badgeClaridad.textContent = "En proceso";
+      }
+
+      const cardPrecision = document.getElementById("crit-card-precision");
+      const badgePrecision = document.getElementById("crit-badge-precision");
+      if (state.precisionAchieved) {
+        cardPrecision.classList.add("achieved");
+        badgePrecision.textContent = "Logrado";
+      } else {
+        cardPrecision.classList.remove("achieved");
+        badgePrecision.textContent = "En proceso";
+      }
+    }
+
+    function enableTextInput(placeholder) {
+      userTextInput.disabled = false;
+      sendTextBtn.disabled = false;
+      userTextInput.placeholder = placeholder;
+      userTextInput.focus();
+    }
+
+    function disableTextInput(placeholder) {
+      userTextInput.value = "";
+      userTextInput.disabled = true;
+      sendTextBtn.disabled = true;
+      userTextInput.placeholder = placeholder;
+    }
+
+    function scrollToBottom() {
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>
